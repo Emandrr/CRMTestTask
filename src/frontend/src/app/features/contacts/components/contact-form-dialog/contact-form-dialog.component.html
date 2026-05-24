@@ -1,0 +1,67 @@
+<app-modal
+  [title]="title"
+  [subtitle]="subtitle"
+  (closed)="onCancel()"
+>
+  <form class="contact-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field" [class.field--invalid]="form.controls.name.invalid && form.controls.name.touched">
+      <label for="contact-name">Имя</label>
+      <input id="contact-name" type="text" formControlName="name" autocomplete="name" />
+      @if (message('name')) {
+        <span class="field-error" role="alert">{{ message('name') }}</span>
+      }
+    </div>
+
+    <div
+      class="field"
+      [class.field--invalid]="form.controls.mobilePhone.invalid && form.controls.mobilePhone.touched"
+    >
+      <label for="contact-phone">Мобильный телефон</label>
+      <input
+        id="contact-phone"
+        type="tel"
+        formControlName="mobilePhone"
+        autocomplete="tel"
+        placeholder="+79991234567"
+      />
+      @if (message('mobilePhone')) {
+        <span class="field-error" role="alert">{{ message('mobilePhone') }}</span>
+      }
+    </div>
+
+    <div
+      class="field"
+      [class.field--invalid]="form.controls.jobTitle.invalid && form.controls.jobTitle.touched"
+    >
+      <label for="contact-job">Должность</label>
+      <input id="contact-job" type="text" formControlName="jobTitle" autocomplete="organization-title" />
+      @if (message('jobTitle')) {
+        <span class="field-error" role="alert">{{ message('jobTitle') }}</span>
+      }
+    </div>
+
+    <div
+      class="field"
+      [class.field--invalid]="form.controls.birthDate.invalid && form.controls.birthDate.touched"
+    >
+      <label for="contact-birth">Дата рождения</label>
+      <input id="contact-birth" type="date" formControlName="birthDate" />
+      @if (message('birthDate')) {
+        <span class="field-error" role="alert">{{ message('birthDate') }}</span>
+      }
+    </div>
+  </form>
+
+  <div modalActions>
+    <button type="button" class="btn btn--ghost" [disabled]="saving()" (click)="onCancel()">
+      Отмена
+    </button>
+    <button type="submit" class="btn btn--primary" [disabled]="saving()" (click)="onSubmit()">
+      @if (saving()) {
+        Сохранение…
+      } @else {
+        Сохранить
+      }
+    </button>
+  </div>
+</app-modal>

@@ -1,0 +1,36 @@
+<div class="list-shell">
+  @if (loading()) {
+    <div class="list-state" aria-live="polite">
+      @for (skeleton of [1, 2, 3, 4, 5]; track skeleton) {
+        <div class="skeleton-row"></div>
+      }
+    </div>
+  } @else if (!contacts().length) {
+    <div class="list-state list-state--empty">
+      <p>Контактов пока нет</p>
+      <span>Добавьте первую запись с помощью кнопки выше</span>
+    </div>
+  } @else {
+    <ul class="contact-list" role="listbox" aria-label="Список контактов">
+      @for (contact of contacts(); track contact.id) {
+        <li>
+          <button
+            type="button"
+            class="contact-row"
+            role="option"
+            [attr.aria-selected]="contact.id === selectedId()"
+            [class.contact-row--active]="contact.id === selectedId()"
+            (click)="contactSelected.emit(contact.id)"
+          >
+            <span class="contact-row__avatar" aria-hidden="true">{{ initials(contact.name) }}</span>
+            <span class="contact-row__body">
+              <span class="contact-row__name">{{ contact.name }}</span>
+              <span class="contact-row__meta">{{ contact.jobTitle }} · {{ contact.mobilePhone }}</span>
+            </span>
+            <span class="contact-row__date">{{ contact.birthDate | date: 'd MMM y' : '' : 'ru' }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

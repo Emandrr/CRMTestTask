@@ -1,0 +1,23 @@
+<app-modal
+  title="Удалить контакт?"
+  [subtitle]="'Запись «' + contact().name + '» будет удалена без возможности восстановления.'"
+  size="sm"
+  (closed)="cancelled.emit()"
+>
+  <p class="delete-copy">
+    Это действие нельзя отменить. Связанные данные в системе не сохранятся.
+  </p>
+
+  <div modalActions>
+    <button type="button" class="btn btn--ghost" [disabled]="saving()" (click)="cancelled.emit()">
+      Отмена
+    </button>
+    <button type="button" class="btn btn--danger" [disabled]="saving()" (click)="confirmed.emit()">
+      @if (saving()) {
+        Удаление…
+      } @else {
+        Удалить
+      }
+    </button>
+  </div>
+</app-modal>

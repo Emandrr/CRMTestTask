@@ -1,0 +1,63 @@
+<div class="contacts-layout">
+  <header class="app-header">
+    <div class="app-header__brand">
+      <span class="app-header__mark" aria-hidden="true"></span>
+      <div>
+        <h1>Контакты</h1>
+      </div>
+    </div>
+    <button type="button" class="btn btn--primary" (click)="facade.openCreateForm()">
+      <span class="btn__icon" aria-hidden="true">+</span>
+      Новый контакт
+    </button>
+  </header>
+
+  @if (facade.error(); as message) {
+    <div class="alert alert--error" role="alert">
+      <span>{{ message }}</span>
+      <button type="button" class="alert__dismiss" (click)="facade.dismissError()">Закрыть</button>
+    </div>
+  }
+
+  <main class="workspace">
+    <section class="workspace__list" aria-label="Список">
+      <div class="panel-heading">
+        <h2>Все контакты</h2>
+        <span class="badge">{{ facade.totalCount() }}</span>
+      </div>
+      <app-contact-list
+        [contacts]="facade.contacts()"
+        [selectedId]="facade.selectedId()"
+        [loading]="facade.loading()"
+        (contactSelected)="facade.selectContact($event)"
+      />
+    </section>
+
+    <section class="workspace__detail" aria-label="Детали">
+      <app-contact-detail-panel
+        [contact]="facade.selectedContact()"
+        (editRequested)="facade.openEditForm()"
+        (deleteRequested)="facade.openDeleteConfirm()"
+      />
+    </section>
+  </main>
+</div>
+
+@if (facade.formOpen()) {
+  <app-contact-form-dialog
+    [mode]="facade.formMode()"
+    [contact]="facade.formMode() === 'edit' ? facade.selectedContact() : null"
+    [saving]="facade.saving()"
+    (submitted)="onSave($event)"
+    (cancelled)="facade.closeForm()"
+  />
+}
+
+@if (facade.deleteOpen() && facade.selectedContact(); as contact) {
+  <app-contact-delete-dialog
+    [contact]="contact"
+    [saving]="facade.saving()"
+    (confirmed)="onDelete()"
+    (cancelled)="facade.closeDeleteConfirm()"
+  />
+}

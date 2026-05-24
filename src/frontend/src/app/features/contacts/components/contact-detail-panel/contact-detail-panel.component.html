@@ -1,0 +1,44 @@
+@if (!contact()) {
+  <div class="detail-empty">
+    <div class="detail-empty__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+    </div>
+    <h2>Выберите контакт</h2>
+    <p>Кликните по записи в списке слева, чтобы просмотреть и изменить данные.</p>
+  </div>
+} @else {
+  <article class="detail-card">
+    <header class="detail-card__header">
+      <div>
+        <p class="detail-card__eyebrow">Карточка контакта</p>
+        <h2 class="detail-card__title">{{ contact()!.name }}</h2>
+      </div>
+      <div class="detail-card__actions">
+        <button type="button" class="btn btn--ghost" (click)="editRequested.emit()">Изменить</button>
+        <button type="button" class="btn btn--danger-outline" (click)="deleteRequested.emit()">
+          Удалить
+        </button>
+      </div>
+    </header>
+
+    <dl class="detail-grid">
+      <div class="detail-grid__item">
+        <dt>Мобильный телефон</dt>
+        <dd>
+          <a [href]="'tel:' + contact()!.mobilePhone">{{ contact()!.mobilePhone }}</a>
+        </dd>
+      </div>
+      <div class="detail-grid__item">
+        <dt>Должность</dt>
+        <dd>{{ contact()!.jobTitle }}</dd>
+      </div>
+      <div class="detail-grid__item">
+        <dt>Дата рождения</dt>
+        <dd>{{ contact()!.birthDate | date: 'longDate' : '' : 'ru' }}</dd>
+      </div>
+    </dl>
+  </article>
+}

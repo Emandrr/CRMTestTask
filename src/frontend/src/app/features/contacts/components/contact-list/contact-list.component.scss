@@ -1,0 +1,114 @@
+.list-shell {
+  min-height: 12rem;
+}
+
+.list-state {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+
+  &--empty p {
+    margin: 0 0 0.25rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  &--empty span {
+    font-size: 0.875rem;
+  }
+}
+
+.skeleton-row {
+  height: 3.25rem;
+  margin: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--surface-muted) 0%,
+    var(--surface-elevated) 50%,
+    var(--surface-muted) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem;
+}
+
+.contact-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms;
+
+  &:hover {
+    background: var(--surface-muted);
+  }
+
+  &--active {
+    background: var(--accent-soft);
+    border-color: rgb(14 116 144 / 0.25);
+  }
+
+  &__avatar {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  &__body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  &__name {
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__meta {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__date {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}

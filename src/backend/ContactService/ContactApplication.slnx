@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ContactApplication.API/ContactApplication.API.csproj" />
+  <Project Path="ContactApplication.Application/ContactApplication.Application.csproj" />
+  <Project Path="ContactApplication.Domain/ContactApplication.Domain.csproj" />
+  <Project Path="ContactApplication.Infrastructure/ContactApplication.Infrastructure.csproj" />
+</Solution>

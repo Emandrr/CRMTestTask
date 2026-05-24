@@ -1,0 +1,125 @@
+.contacts-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-page);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-elevated);
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0.125rem 0 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+  }
+
+  &__mark {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.65rem;
+    background: linear-gradient(145deg, #0e7490, #155e75);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+  }
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+
+  &--error {
+    background: rgb(185 28 28 / 0.08);
+    border: 1px solid rgb(185 28 28 / 0.2);
+    color: #991b1b;
+  }
+
+  &__dismiss {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+}
+
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(18rem, 22rem) 1fr;
+  min-height: 0;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  &__list {
+    border-right: 1px solid var(--border-subtle);
+    background: var(--surface-elevated);
+    overflow: auto;
+
+    @media (max-width: 768px) {
+      border-right: none;
+      border-bottom: 1px solid var(--border-subtle);
+      max-height: 45vh;
+    }
+  }
+
+  &__detail {
+    overflow: auto;
+    background: var(--surface-page);
+  }
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1rem 0.5rem;
+
+  h2 {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+}
+
+.badge {
+  min-width: 1.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+}
